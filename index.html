@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoRewards - Turn Waste Into Impact</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2D5016">
+</head>
+<body>
+    <!-- Loading Splash Screen -->
+    <div class="splash-screen active" id="splashScreen">
+        <div class="splash-content">
+            <div class="animated-logo" id="animatedLogo"></div>
+            <div class="loading-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Login/Register Screen -->
+    <div class="auth-screen" id="authScreen">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo-small" id="logoSmall"></div>
+                <h1>Welcome to EcoRewards</h1>
+                <p>Turn waste into environmental impact</p>
+            </div>
+            
+            <div class="auth-forms">
+                <!-- Login Form -->
+                <form class="auth-form active" id="loginForm">
+                    <h2>Login</h2>
+                    
+                    <div class="form-group">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" name="email" required aria-label="Enter your email address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" name="password" required aria-label="Enter your password">
+                    </div>
+                    
+                    <button type="submit" class="auth-button">Login</button>
+                    
+                    <p class="auth-switch">
+                        Don't have an account? 
+                        <a href="#" id="showSignup" aria-label="Switch to signup form">Sign up</a>
+                    </p>
+                    
+                    <div class="demo-credentials">
+                        <strong>Demo Account:</strong><br>
+                        Email: demo@ecorewards.test<br>
+                        Password: demo123
+                    </div>
+                </form>
+                
+                <!-- Signup Form -->
+                <form class="auth-form" id="signupForm">
+                    <h2>Sign Up</h2>
+                    
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" name="name" required aria-label="Enter your full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupEmail">Email</label>
+                        <input type="email" id="signupEmail" name="email" required aria-label="Enter your email address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupMobile">Mobile Number</label>
+                        <input type="tel" id="signupMobile" name="mobile" pattern="[0-9]{10}" required aria-label="Enter your 10-digit mobile number">
+                        <small>10 digits required</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" name="password" required aria-label="Create a password">
+                        <div class="password-strength" id="passwordStrength"></div>
+                    </div>
+                    
+                    <button type="submit" class="auth-button">Sign Up</button>
+                    
+                    <p class="auth-switch">
+                        Already have an account? 
+                        <a href="#" id="showLogin" aria-label="Switch to login form">Login</a>
+                    </p>
+                </form>
+                
+                <!-- Email Verification -->
+                <div class="verification-form" id="verificationForm">
+                    <h2>Verify Your Email</h2>
+                    <p>We've sent a verification code to <span id="verificationEmail"></span></p>
+                    
+                    <div class="form-group">
+                        <label for="verificationCode">Verification Code</label>
+                        <input type="text" id="verificationCode" maxlength="6" required aria-label="Enter the 6-digit verification code">
+                    </div>
+                    
+                    <button type="button" id="verifyCodeBtn" class="auth-button">Verify</button>
+                    <button type="button" id="resendCodeBtn" class="auth-button secondary">Resend Code</button>
+                    
+                    <div class="verification-info">
+                        <p>✨ <strong>EcoRewards</strong> - Every small action creates a big impact!</p>
+                        <p>🌱 "The best time to plant a tree was 20 years ago. The second best time is now."</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="main-app" id="mainApp">
+        <!-- Desktop Header -->
+        <header class="desktop-header" id="desktopHeader">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                    <span class="hamburger"></span>
+                </button>
+                <div class="header-logo" id="headerLogo"></div>
+            </div>
+            
+            <div class="header-center">
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            
+            <div class="header-right">
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar">
+                        <img src="" alt="User Avatar" id="avatarImg" style="display: none;">
+                        <span class="avatar-placeholder">👤</span>
+                    </div>
+                    <div class="points-badge" id="pointsBadge">
+                        <span class="points-value" id="pointsValue">0</span>
+                        <span class="points-label">pts</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Desktop Sidebar -->
+        <nav class="desktop-sidebar" id="desktopSidebar">
+            <ul class="nav-menu" role="menubar">
+                <li><a href="#" class="nav-link active" data-section="dashboard" role="menuitem" aria-label="Dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                    </svg>
+                    Dashboard
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="rewards" role="menuitem" aria-label="Rewards">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                    Rewards
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="scan" role="menuitem" aria-label="Scan QR Code">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6.5 9.5v3h-3v-3h3M13 13h6v6h-6v-6zm-2 2h2v2h-2v-2z"/>
+                    </svg>
+                    Scan
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="pollution" role="menuitem" aria-label="Pollution Statistics">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/>
+                    </svg>
+                    Pollution Stats
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="quotes" role="menuitem" aria-label="Motivational Quotes">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 17h3l2-4V7H5v6h3zm8 0h3l2-4V7h-6v6h3z"/>
+                    </svg>
+                    Quotes
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="profile" role="menuitem" aria-label="Profile">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                    </svg>
+                    Profile
+                </a></li>
+                <li><a href="#" class="nav-link" data-section="about" role="menuitem" aria-label="About">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                    </svg>
+                    About
+                </a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content" id="mainContent">
+            <!-- Dashboard Section -->
+            <section class="content-section active" id="dashboard">
+                <!-- User Summary Panel -->
+                <div class="user-summary-panel">
+                    <div class="user-summary-left">
+                        <div class="user-summary-avatar" id="summaryAvatar">
+                            <img src="" alt="User Avatar" id="summaryAvatarImg" style="display: none;">
+                            <span class="summary-avatar-placeholder">👤</span>
+                        </div>
+                        <div class="user-summary-info">
+                            <h2 id="summaryUserName">Demo User</h2>
+                            <p class="user-title">Eco Warrior</p>
+                        </div>
+                    </div>
+                    
+                    <div class="user-summary-stats">
+                        <div class="summary-stat">
+                            <span class="stat-value" id="summaryPoints">0</span>
+                            <span class="stat-label">Total Points</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="stat-value" id="summaryItems">0</span>
+                            <span class="stat-label">Items Recycled</span>
+                        </div>
+                        <div class="summary-stat">
+                            <span class="stat-value" id="summaryKg">0.0</span>
+                            <span class="stat-label">KG Recycled</span>
+                        </div>
+                    </div>
+                    
+                    <div class="user-summary-action">
+                        <button class="scan-cta-button" onclick="EcoRewards.showSection('scan')" aria-label="Start scanning to earn points">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6.5 9.5v3h-3v-3h3M13 13h6v6h-6v-6zm-2 2h2v2h-2v-2z"/>
+                            </svg>
+                            Scan Now
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dashboard Cards -->
+                <div class="dashboard-cards">
+                    <div class="dashboard-card weekly-points">
+                        <div class="card-header">
+                            <h3>This Week</h3>
+                            <span class="card-icon">🏆</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-value" id="weeklyPoints">0</div>
+                            <div class="card-label">Points Earned</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card community-impact">
+                        <div class="card-header">
+                            <h3>Community Impact</h3>
+                            <span class="card-icon">🌍</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="card-value" id="communityKg">1,234.5</div>
+                            <div class="card-label">KG Recycled This Month</div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-card eco-tip">
+                        <div class="card-header">
+                            <h3>Quick Tip</h3>
+                            <span class="card-icon">💡</span>
+                        </div>
+                        <div class="card-content">
+                            <div class="tip-text">Separate plastics by type before recycling for maximum environmental impact!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- User Contribution Chart -->
+                <div class="chart-container">
+                    <h3>Your Impact vs Community</h3>
+                    <canvas id="contributionChart" width="400" height="200" aria-label="Chart showing your contribution compared to community average"></canvas>
+                </div>
+            </section>
+
+            <!-- Rewards Section -->
+            <section class="content-section" id="rewards">
+                <div class="section-header">
+                    <div class="current-balance">
+                        <span>Current Balance: </span>
+                        <span class="balance-value" id="rewardsBalance">0</span>
+                        <span> points</span>
+                    </div>
+                </div>
+                
+                <div class="rewards-grid">
+                    <div class="reward-card">
+                        <div class="reward-icon">📱</div>
+                        <h4>Mobile Recharge</h4>
+                        <p class="reward-cost">50 points</p>
+                        <button class="redeem-button" data-points="50" data-reward="Mobile Recharge" aria-label="Redeem mobile recharge for 50 points">Redeem</button>
+                    </div>
+                    
+                    <div class="reward-card">
+                        <div class="reward-icon">🛒</div>
+                        <h4>Grocery Coupon</h4>
+                        <p class="reward-cost">100 points</p>
+                        <button class="redeem-button" data-points="100" data-reward="Grocery Coupon" aria-label="Redeem grocery coupon for 100 points">Redeem</button>
+                    </div>
+                    
+                    <div class="reward-card">
+                        <div class="reward-icon">💝</div>
+                        <h4>Community Donation</h4>
+                        <p class="reward-cost">30 points</p>
+                        <button class="redeem-button" data-points="30" data-reward="Community Donation" aria-label="Donate to community fund for 30 points">Redeem</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Scan Section -->
+            <section class="content-section" id="scan">
+                <div class="scan-container">
+                    <div class="scanner-section">
+                        <h3>EcoRewards Dustbin Scanner</h3>
+                        <div id="qr-reader" class="qr-reader"></div>
+                        
+                        <div class="scanner-controls">
+                            <button id="startScan" class="scan-button" aria-label="Start QR code scanning">Start Scan</button>
+                            <button id="stopScan" class="scan-button secondary" aria-label="Stop QR code scanning">Stop Scan</button>
+                            <button id="switchCamera" class="scan-button secondary" aria-label="Switch camera">Switch Camera</button>
+                        </div>
+                        
+                        <div class="continuous-scan">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="continuousScan" aria-label="Enable continuous scanning">
+                                <span class="toggle-slider"></span>
+                                Continuous Scan
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="manual-input-section">
+                        <h3>Manual Test (For Judges)</h3>
+                        <p>Paste JSON or key:value format:</p>
+                        
+                        <textarea 
+                            id="manualInput" 
+                            placeholder='{"id":"ECOBIN-001-BOTTLE123","material":"plastic","weight_kg":0.2,"volume_l":0.5,"bin":true}'
+                            aria-label="Manual QR payload input for testing"
+                        ></textarea>
+                        
+                        <button id="submitManual" class="scan-button" aria-label="Submit manual QR payload">Submit</button>
+                        
+                        <div class="sample-payloads">
+                            <h4>Sample Valid Payloads (click to copy):</h4>
+                            <div class="payload-samples">
+                                <code class="copyable" data-payload='{"id":"ECOBIN-001-BOTTLE123","material":"plastic","weight_kg":0.2,"volume_l":0.5,"bin":true}'>
+                                    Valid Plastic Bottle
+                                </code>
+                                <code class="copyable" data-payload='{"id":"ECOBIN-002-CAN456","material":"aluminium","weight_kg":0.05,"volume_l":0.33,"bin":true}'>
+                                    Valid Aluminum Can
+                                </code>
+                                <code class="copyable" data-payload='{"id":"ECOBIN-003-PHONE789","material":"ewaste","weight_kg":0.15,"bin":true}'>
+                                    Valid E-Waste
+                                </code>
+                                <code class="copyable" data-payload='{"id":"RANDOM-QR-CODE","data":"some random data"}'>
+                                    Invalid QR (No bin prefix)
+                                </code>
+                                <code class="copyable" data-payload='{"id":"ECOBIN-004-FAKE001","material":"plastic","weight_kg":5.0,"volume_l":0.1,"bin":true}'>
+                                    Suspicious Density
+                                </code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pollution Stats Section -->
+            <section class="content-section" id="pollution">
+                <div class="section-header">
+                    <h2>India Pollution Trends</h2>
+                    <p class="section-description">Real-time environmental impact tracking</p>
+                </div>
+                
+                <div class="pollution-chart-container">
+                    <canvas id="pollutionChart" width="800" height="400" aria-label="India pollution trends chart"></canvas>
+                </div>
+                
+                <div class="pollution-explanation">
+                    <div class="explanation-card">
+                        <h4>🌱 Your Impact</h4>
+                        <p>Each verified contribution nudges the community pollution index down — great work!</p>
+                    </div>
+                    <div class="explanation-card">
+                        <h4>📊 How It Works</h4>
+                        <p>When you recycle properly, our algorithm reduces the pollution index based on material impact factors.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Quotes Section -->
+            <section class="content-section" id="quotes">
+                <div class="section-header">
+                    <h2>Environmental Inspiration</h2>
+                    <p class="section-description">Motivation for your eco journey</p>
+                </div>
+                
+                <div class="quotes-container">
+                    <div class="featured-quote" id="featuredQuote">
+                        <blockquote>
+                            <p>"The environment is where we all meet; where we all have a mutual interest; it is the one thing all of us share."</p>
+                            <cite>— Lady Bird Johnson</cite>
+                        </blockquote>
+                    </div>
+                    
+                    <div class="quotes-grid">
+                        <div class="quote-card">
+                            <p>"The best time to plant a tree was 20 years ago. The second best time is now."</p>
+                            <cite>— Chinese Proverb</cite>
+                        </div>
+                        <div class="quote-card">
+                            <p>"We do not inherit the earth from our ancestors; we borrow it from our children."</p>
+                            <cite>— Native American Proverb</cite>
+                        </div>
+                        <div class="quote-card">
+                            <p>"Small acts, when multiplied by millions of people, can transform the world."</p>
+                            <cite>— Howard Zinn</cite>
+                        </div>
+                        <div class="quote-card">
+                            <p>"The Earth does not belong to us; we belong to the Earth."</p>
+                            <cite>— Chief Seattle</cite>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Section -->
+            <section class="content-section" id="profile">
+                <div class="section-header">
+                    <h2>Profile</h2>
+                </div>
+                
+                <div class="profile-container">
+                    <div class="profile-form-section">
+                        <h3>Personal Information</h3>
+                        <form class="profile-form">
+                            <div class="form-group">
+                                <label for="profileName">Full Name</label>
+                                <input type="text" id="profileName" name="name" aria-label="Your full name">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileEmail">Email</label>
+                                <input type="email" id="profileEmail" name="email" readonly aria-label="Your email address (read-only)">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="profileMobile">Mobile</label>
+                                <input type="tel" id="profileMobile" name="mobile" aria-label="Your mobile number">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="avatarUpload">Profile Picture</label>
+                                <input type="file" id="avatarUpload" accept="image/*" aria-label="Upload profile picture">
+                                <div class="avatar-preview" id="avatarPreview"></div>
+                            </div>
+                            
+                            <button type="button" id="saveProfile" class="save-button" aria-label="Save profile changes">Save Profile</button>
+                        </form>
+                    </div>
+                    
+                    <div class="profile-stats-section">
+                        <h3>Your Environmental Impact</h3>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Points Earned</span>
+                                <span class="stat-value" id="profileTotalPoints">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Items Recycled</span>
+                                <span class="stat-value" id="profileTotalItems">0</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Total Weight Recycled</span>
+                                <span class="stat-value" id="profileTotalKg">0.0 kg</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-actions">
+                            <button id="downloadHistory" class="action-button" aria-label="Download transaction history as CSV">
+                                📥 Download History
+                            </button>
+                            <button id="logoutButton" class="action-button danger" aria-label="Logout from application">
+                                🚪 Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- History Table -->
+                <div class="history-section">
+                    <h3>Transaction History</h3>
+                    <div class="table-container">
+                        <table class="history-table" role="table" aria-label="Transaction history">
+                            <thead>
+                                <tr>
+                                    <th>DateTime</th>
+                                    <th>ID</th>
+                                    <th>Material</th>
+                                    <th>Weight (kg)</th>
+                                    <th>Volume (L)</th>
+                                    <th>Points</th>
+                                    <th>Status</th>
+                                    <th>Note</th>
+                                </tr>
+                            </thead>
+                            <tbody id="historyTableBody">
+                                <!-- History entries will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section class="content-section" id="about">
+                <div class="section-header">
+                    <h2>About EcoRewards</h2>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-description">
+                        <h3>Transforming Waste Into Environmental Impact</h3>
+                        <p>EcoRewards is an innovative platform that gamifies waste management and environmental conservation. By scanning QR codes on EcoRewards-enabled dustbins and depositing recyclable materials, users earn points that can be redeemed for real-world rewards while making a measurable positive impact on the environment.</p>
+                    </div>
+                    
+                    <div class="about-features">
+                        <h4>Key Features</h4>
+                        <ul>
+                            <li>🔍 Smart QR code scanning for verified dustbins</li>
+                            <li>🏆 Points-based reward system</li>
+                            <li>🛡️ Advanced fraud detection and validation</li>
+                            <li>📊 Real-time pollution impact tracking</li>
+                            <li>💳 Redeemable rewards and community donations</li>
+                            <li>📱 Mobile-first responsive design</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="about-partnership">
+                        <h4>Corporate Social Responsibility Partnership</h4>
+                        <p>We collaborate with leading corporations, municipal bodies, and environmental organizations to create a sustainable circular economy. Our verified dustbin network ensures authentic recycling while our reward system incentivizes continued environmental action across communities.</p>
+                    </div>
+                    
+                    <div class="about-contact">
+                        <h4>Contact Information</h4>
+                        <p>
+                            Email: support@ecorewards.test<br>
+                            Phone: +91 98765 43210<br>
+                            Address: Green Tower, Eco Plaza, New Delhi 110001
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="mobile-bottom-nav" id="mobileBottomNav">
+            <a href="#" class="mobile-nav-item" data-section="dashboard" aria-label="Dashboard">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                </svg>
+                <span>Home</span>
+            </a>
+            
+            <a href="#" class="mobile-nav-item" data-section="rewards" aria-label="Rewards">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                </svg>
+                <span>Rewards</span>
+            </a>
+            
+            <a href="#" class="mobile-nav-item fab" data-section="scan" aria-label="Scan QR Code">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9.5 6.5v3h-3v-3h3M11 5H5v6h6V5zm-1.5 9.5v3h-3v-3h3M11 13H5v6h6v-6zm6.5-6.5v3h-3v-3h3M19 5h-6v6h6V5zm-6.5 9.5v3h-3v-3h3M13 13h6v6h-6v-6zm-2 2h2v2h-2v-2z"/>
+                </svg>
+                <span>Scan</span>
+            </a>
+            
+            <a href="#" class="mobile-nav-item" data-section="pollution" aria-label="Stats">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6h-6z"/>
+                </svg>
+                <span>Stats</span>
+            </a>
+            
+            <a href="#" class="mobile-nav-item" data-section="profile" aria-label="Profile">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
+                </svg>
+                <span>Profile</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="successModal">
+        <div class="modal-content success">
+            <div class="modal-header">
+                <span class="modal-icon">✅</span>
+                <h3>Contribution Recorded!</h3>
+            </div>
+            <div class="modal-body">
+                <p id="successMessage">Great work! You've earned points for your environmental contribution.</p>
+                <div class="points-animation" id="pointsAnimation">+0 points</div>
+            </div>
+            <button class="modal-button" id="successOk">Continue</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div class="modal" id="errorModal">
+        <div class="modal-content error">
+            <div class="modal-header">
+                <span class="modal-icon">❌</span>
+                <h3>Invalid Submission</h3>
+            </div>
+            <div class="modal-body">
+                <p id="errorMessage">This item could not be processed.</p>
+            </div>
+            <button class="modal-button" id="errorOk">Try Again</button>
+        </div>
+    </div>
+
+    <!-- Redeem Confirmation Modal -->
+    <div class="modal" id="redeemModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="modal-icon">🎁</span>
+                <h3>Confirm Redemption</h3>
+            </div>
+            <div class="modal-body">
+                <p id="redeemMessage">Are you sure you want to redeem this reward?</p>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-button secondary" id="redeemCancel">Cancel</button>
+                <button class="modal-button" id="redeemConfirm">Redeem</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <span class="toast-icon" id="toastIcon">✅</span>
+            <span class="toast-message" id="toastMessage">Message</span>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="logo.js"></script>
+    <script src="storage.js"></script>
+    <script src="qr-handler.js"></script>
+    <script src="chart-handler.js"></script>
+    <script src="app2.js"></script>
+    <script src="service-worker.js"></script>
+</body>
+</html>

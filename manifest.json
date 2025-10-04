@@ -1,0 +1,89 @@
+{
+  "name": "EcoRewards - Environmental Impact Tracker",
+  "short_name": "EcoRewards",
+  "description": "Turn waste into environmental impact through smart recycling and rewards",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FBF6",
+  "theme_color": "#2D5016",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["lifestyle", "utilities", "education"],
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCA0OCA0OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTIiIGZpbGw9IiMyRDUwMTYiLz4KPHN2ZyB4PSI4IiB5PSI4IiB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iI0ZGRkZGRiI+CjxwYXRoIGQ9Ik0xNy4yMyA5LjA3YzAtMS4wOC0uODgtMS45Ni0xLjk2LTEuOTZIOC43M2MtMS4wOCAwLTEuOTYuODgtMS45NiAxLjk2djUuODZjMCAxLjA4Ljg4IDEuOTYgMS45NiAxLjk2aDYuNTRjMS4wOCAwIDEuOTYtLjg4IDEuOTYtMS45NlY5LjA3eiIvPgo8cGF0aCBkPSJNMTIgMThhNiA2IDAgMSAwIDAtMTIgNiA2IDAgMCAwIDAgMTJ6bTAtMTBhNCA0IDAgMSAxIDAgOCA0IDQgMCAwIDEgMC04eiIvPgo8cGF0aCBkPSJNMTIgMTMuNWEzIDMgMCAxIDAgMC02IDMgMyAwIDAgMCAwIDZ6Ii8+Cjwvc3ZnPgo8L3N2Zz4K",
+      "sizes": "48x48",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iOTYiIGhlaWdodD0iOTYiIHZpZXdCb3g9IjAgMCA5NiA5NiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9Ijk2IiBoZWlnaHQ9Ijk2IiByeD0iMjQiIGZpbGw9IiMyRDUwMTYiLz4KPHN2ZyB4PSIxNiIgeT0iMTYiIHdpZHRoPSI2NCIgaGVpZ2h0PSI2NCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjRkZGRkZGIj4KPHBhdGggZD0iTTE3LjIzIDkuMDdjMC0xLjA4LS44OC0xLjk2LTEuOTYtMS45Nkg4LjczYy0xLjA4IDAtMS45Ni44OC0xLjk2IDEuOTZ2NS44NmMwIDEuMDguODggMS45NiAxLjk2IDEuOTZoNi41NGMxLjA4IDAgMS45Ni0uODggMS45Ni0xLjk2VjkuMDd6Ii8+CjxwYXRoIGQ9Ik0xMiAxOGE2IDYgMCAxIDAgMC0xMiA2IDYgMCAwIDAgMCAxMnptMC0xMGE0IDQgMCAxIDEgMCA4IDQgNCAwIDAgMSAwLTh6Ii8+CjxwYXRoIGQ9Ik0xMiAxMy41YTMgMyAwIDEgMCAwLTYgMyAzIDAgMCAwIDAgNnoiLz4KPC9zdmc+Cjwvc3ZnPgo=",
+      "sizes": "96x96",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIxOTIiIGhlaWdodD0iMTkyIiByeD0iNDgiIGZpbGw9IiMyRDUwMTYiLz4KPHN2ZyB4PSIzMiIgeT0iMzIiIHdpZHRoPSIxMjgiIGhlaWdodD0iMTI4IiB2aWV3Qm94PSIwIDAgMjQgMjQiIGZpbGw9IiNGRkZGRkYiPgo8cGF0aCBkPSJNMTcuMjMgOS4wN2MwLTEuMDgtLjg4LTEuOTYtMS45Ni0xLjk2SDguNzNjLTEuMDggMC0xLjk2Ljg4LTEuOTYgMS45NnY1Ljg2YzAgMS4wOC44OCAxLjk2IDEuOTYgMS45Nmg2LjU0YzEuMDggMCAxLjk2LS44OCAxLjk2LTEuOTZWOS4wN3oiLz4KPHBhdGggZD0iTTEyIDE4YTYgNiAwIDEgMCAwLTEyIDYgNiAwIDAgMCAwIDEyek0xMiA4YTQgNCAwIDEgMSAwIDggNCA0IDAgMCAxIDAtOHoiLz4KPHBhdGggZD0iTTEyIDEzLjVhMyAzIDAgMSAwIDAtNiAzIDMgMCAwIDAgMCA2eiIvPgo8L3N2Zz4KPC9zdmc+Cg==",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgdmlld0JveD0iMCAwIDUxMiA1MTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTI4IiBmaWxsPSIjMkQ1MDE2Ii8+CjxzdmcgeD0iODYiIHk9Ijg2IiB3aWR0aD0iMzQwIiBoZWlnaHQ9IjM0MCIgdmlld0JveD0iMCAwIDI0IDI0IiBmaWxsPSIjRkZGRkZGIj4KPHBhdGggZD0iTTE3LjIzIDkuMDdjMC0xLjA4LS44OC0xLjk2LTEuOTYtMS45Nkg4LjczYy0xLjA4IDAtMS45Ni44OC0xLjk2IDEuOTZ2NS44NmMwIDEuMDguODggMS45NiAxLjk2IDEuOTZoNi41NGMxLjA4IDAgMS45Ni0uODggMS45Ni0xLjk2VjkuMDd6Ii8+CjxwYXRoIGQ9Ik0xMiAxOGE2IDYgMCAxIDAgMC0xMiA2IDYgMCAwIDAgMCAxMnptMC0xMGE0IDQgMCAxIDEgMCA4IDQgNCAwIDAgMSAwLTh6Ii8+CjxwYXRoIGQ9Ik0xMiAxMy41YTMgMyAwIDEgMCAwLTYgMyAzIDAgMCAwIDAgNnoiLz4KPC9zdmc+Cjwvc3ZnPgo=",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjU2OCIgdmlld0JveD0iMCAwIDMyMCA1NjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIzMjAiIGhlaWdodD0iNTY4IiBmaWxsPSIjRjhGQkY2Ii8+CjxyZWN0IHg9IjE2IiB5PSIxNiIgd2lkdGg9IjI4OCIgaGVpZ2h0PSI2MCIgcng9IjgiIGZpbGw9IiMyRDUwMTYiLz4KPHR3eHQgeD0iMTYwIiB5PSI1NSIgZmlsbD0iI0ZGRkZGRiIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMjAiIGZvbnQtd2VpZ2h0PSI2MDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkVjb1Jld2FyZHM8L3RleHQ+CjxyZWN0IHg9IjE2IiB5PSI5NiIgd2lkdGg9IjI4OCIgaGVpZ2h0PSI0MDQiIHJ4PSIxMiIgZmlsbD0iI0ZGRkZGRiIgc3Ryb2tlPSIjRThFOEU4IiBzdHJva2Utd2lkdGg9IjEiLz4KPHR3eHQgeD0iMTYwIiB5PSIxMzAiIGZpbGw9IiMyRDUwMTYiIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmb250LXNpemU9IjE4IiBmb250LXdlaWdodD0iNjAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5EYXNoYm9hcmQ8L3RleHQ+CjxyZWN0IHg9IjE2IiB5PSI1MjAiIHdpZHRoPSIyODgiIGhlaWdodD0iNDAiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0U4RThFOCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjwvc3ZnPgo=",
+      "sizes": "320x568",
+      "type": "image/svg+xml",
+      "form_factor": "narrow",
+      "label": "Mobile Dashboard View"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAyNCIgaGVpZ2h0PSI3NjgiIHZpZXdCb3g9IjAgMCAxMDI0IDc2OCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEwMjQiIGhlaWdodD0iNzY4IiBmaWxsPSIjRjhGQkY2Ii8+CjxyZWN0IHdpZHRoPSIxMDI0IiBoZWlnaHQ9IjcwIiBmaWxsPSIjRkZGRkZGIiBzdHJva2U9IiNFOEU4RTgiIHN0cm9rZS13aWR0aD0iMSIvPgo8dGV4dCB4PSI1MTIiIHk9IjQ1IiBmaWxsPSIjMkQ1MDE2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RWNvUmV3YXJkcyBEZXNrdG9wPC90ZXh0Pgo8cmVjdCB4PSIwIiB5PSI3MCIgd2lkdGg9IjI4MCIgaGVpZ2h0PSI2OTgiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0U4RThFOCIgc3Ryb2tlLXdpZHRoPSIxIi8+CjxyZWN0IHg9IjMwMCIgeT0iOTAiIHdpZHRoPSI3MDQiIGhlaWdodD0iNjU4IiByeD0iMTIiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iI0U4RThFOCIgc3Ryb2tlLXdpZHRoPSIxIi8+Cjx0ZXh0IHg9IjY1MiIgeT0iMTMwIiBmaWxsPSIjMkQ1MDE2IiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZm9udC13ZWlnaHQ9IjYwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RGVza3RvcCBEYXNoYm9hcmQ8L3RleHQ+Cjwvc3ZnPgo=",
+      "sizes": "1024x768",
+      "type": "image/svg+xml",
+      "form_factor": "wide",
+      "label": "Desktop Dashboard View"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Scan QR Code",
+      "short_name": "Scan",
+      "url": "/?section=scan",
+      "description": "Quickly scan QR codes to earn points",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzJENTAxNiI+PHBhdGggZD0iTTkuNSA2LjV2M2gtM3YtM2gzTTExIDVINXY2aDZWNXptLTEuNSA5LjV2M2gtM3YtM2gzTTExIDEzSDV2Nmg2di02em02LjUtNi41djNoLTN2LTNoM000IDE5IDVoLTZ2Nmg2VjV6bS02LjUgOS41djNoLTN2LTNoM000IDEzaDZ2NmgtNnYtNnptLTIgMmgydjJoLTJ2LTJ6Ii8+PC9zdmc+",
+          "sizes": "48x48",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "View Rewards",
+      "short_name": "Rewards",
+      "url": "/?section=rewards",
+      "description": "Check available rewards and redeem points",
+      "icons": [
+        {
+          "src": "data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDgiIGhlaWdodD0iNDgiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0iIzJENTAxNiI+PHBhdGggZD0iTTEyIDJsMy4wOSA2LjI2TDIyIDkuMjdsLTUgNC44NyAxLjE4IDYuODhMMTIgMTcuNzdsLTYuMTggMy4yNUw3IDE0LjE0IDIgOS4yN2w2LjkxLTEuMDFMMTIgMnoiLz48L3N2Zz4=",
+          "sizes": "48x48",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  }
+}
